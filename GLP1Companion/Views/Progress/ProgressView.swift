@@ -79,9 +79,11 @@ struct JourneyView: View {
             }
             let from = Calendar.current.date(byAdding: .day, value: -days, to: Date())!
             let pts = store.weights.filter { $0.0 >= from }
+            let vals = pts.map { $0.1.w(p.units) } + [p.goalWeight.w(p.units)]
+            let lo = ((vals.min() ?? 0) - 3).rounded(.down), hi = ((vals.max() ?? 100) + 3).rounded(.up)
             Chart {
                 ForEach(pts, id: \.0) { d, w in
-                    AreaMark(x: .value("Day", d, unit: .day), y: .value("Weight", w.w(p.units)))
+                    AreaMark(x: .value("Day", d, unit: .day), yStart: .value("Base", lo), yEnd: .value("Weight", w.w(p.units)))
                         .foregroundStyle(LinearGradient(colors: [Theme.primary.opacity(0.4), .clear], startPoint: .top, endPoint: .bottom)).interpolationMethod(.catmullRom)
                     LineMark(x: .value("Day", d, unit: .day), y: .value("Weight", w.w(p.units)))
                         .foregroundStyle(Theme.gradient).lineStyle(StrokeStyle(lineWidth: 3)).interpolationMethod(.catmullRom)
@@ -91,7 +93,7 @@ struct JourneyView: View {
                 }
                 RuleMark(y: .value("Goal", p.goalWeight.w(p.units))).foregroundStyle(Theme.secondary.opacity(0.6)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4]))
             }
-            .chartYScale(domain: .automatic(includesZero: false))
+            .chartYScale(domain: lo...max(hi, lo + 1))
             .frame(height: 190)
             if pts.count >= 2 {
                 let wk = (pts.first!.1 - pts.last!.1) / max(1, pts.last!.0.timeIntervalSince(pts.first!.0) / 604_800)
