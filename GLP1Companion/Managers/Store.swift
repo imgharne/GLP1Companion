@@ -93,7 +93,7 @@ final class Store: ObservableObject {
             guard off >= 0 && off < 7 else { continue }
             sum[off, default: 0] += Double(l.effects.values.reduce(0, +)); cnt[off, default: 0] += 1
         }
-        return (0..<7).map { ($0, cnt[$0].map { sum[$0]! / Double($0) } ?? 0) }
+        return (0..<7).map { i in (i, cnt[i].map { c in (sum[i] ?? 0) / Double(c) } ?? 0) }
     }
     /// Most frequent side effects over n days.
     func topEffects(_ n: Int = 30) -> [(SideEffect, Int)] {
