@@ -3,13 +3,13 @@ import Foundation
 enum AppConfig {
     static let displayName = "GLP-1 Companion"
     /// RevenueCat → project → API keys → public App Store key (appl_…)
-    static let revenueCatAPIKey = "appl_REPLACE_WITH_YOUR_KEY"
+    static let revenueCatAPIKey = "appl_uhTkXjToaKzUhqFumkQpqHOiVrs"
     static let entitlementID = "premium"
 
     static let privacyURL = URL(string: "https://www.bymgh.com/privacy")!   // ⚠️ replace with your privacy policy page
     static let termsURL   = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     static let supportURL = URL(string: "https://www.bymgh.com/")!
-    static let appStoreID = ""   // ⚠️ App Store Connect Apple ID, for the "Rate" link
+    static let appStoreID = "6845223578"   // ⚠️ App Store Connect Apple ID, for the "Rate" link
 
     static let heroIcon = "sparkles"
     static let heroRotates = false

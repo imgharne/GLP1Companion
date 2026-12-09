@@ -7,7 +7,7 @@
 ⚠️ Never put Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus or Saxenda in the name, subtitle, keywords or screenshots (Guideline 5.2.1, trademark). They only appear inside the app as the user's medication choice, with a "not affiliated" notice.
 
 ## English (U.S.)
-**Name (30):** GLP-1 Companion: Shot Tracker
+**Name (30):** GLP-1 Shot Tracker & Companion  (ASC app 6845223578; RevenueCat project 31e11a66)
 **Subtitle (30):** Semaglutide & Tirzepatide Log
 **Keywords (100):** glp1,injection,dose,weight,loss,protein,side,effects,reminder,journal,diary,pen,weekly,food,noise,water
 
