@@ -4,10 +4,10 @@ struct Article: Identifiable, Hashable {
     let id: String
     let emoji: String
     let title: String
+    var isPremium = false
     let intro: String
     let tips: [String]
     let doctor: String?
-    var isPremium = false
 }
 
 /// Educational tips. General information only, never dosing instructions.
