@@ -76,9 +76,9 @@ struct GuideView: View {
                     ForEach(Guide.all) { a in
                         Button { if a.isPremium { gate.require(.guide) { open = a } } else { open = a } } label: {
                             HStack(spacing: 14) {
-                                Text(a.emoji).font(.system(size: 30)).frame(width: 52, height: 52).background(.white.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 14))
+                                Text(a.emoji).font(.system(size: 30)).frame(width: 52, height: 52).background(Theme.ink.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 14))
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(verbatim: L(a.title)).font(.headline).foregroundStyle(.white)
+                                    Text(verbatim: L(a.title)).font(.headline).foregroundStyle(Theme.ink)
                                     Text(verbatim: L(a.intro)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                                 }
                                 Spacer()
@@ -89,7 +89,7 @@ struct GuideView: View {
                         .buttonStyle(.plain)
                     }
                     Text("General information only, not medical advice. Always follow your prescriber's instructions and your medicine's leaflet.")
-                        .font(.caption2).foregroundStyle(.white.opacity(0.45)).multilineTextAlignment(.center).padding(.top, 6)
+                        .font(.caption2).foregroundStyle(Theme.ink.opacity(0.45)).multilineTextAlignment(.center).padding(.top, 6)
                 }
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
@@ -115,8 +115,8 @@ struct ArticleView: View {
                         Text(article.emoji).font(.system(size: 64))
                         Text(verbatim: L(article.title)).font(.largeTitle.bold()).multilineTextAlignment(.center)
                     }
-                    .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 26).background(Theme.hero).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                    Text(verbatim: L(article.intro)).font(.body).foregroundStyle(.white.opacity(0.92)).card()
+                    .foregroundStyle(Theme.ink).frame(maxWidth: .infinity).padding(.vertical, 26).background(Theme.hero).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    Text(verbatim: L(article.intro)).font(.body).foregroundStyle(Theme.ink.opacity(0.92)).card()
                     VStack(alignment: .leading, spacing: 10) {
                         Label("What helps", systemImage: "checkmark.seal.fill").font(.headline).foregroundStyle(Theme.secondary)
                         ForEach(article.tips, id: \.self) { t in
@@ -132,7 +132,7 @@ struct ArticleView: View {
                         .frame(maxWidth: .infinity, alignment: .leading).card()
                     }
                     Text("General information only, not medical advice. Always follow your prescriber's instructions and your medicine's leaflet.")
-                        .font(.caption2).foregroundStyle(.white.opacity(0.45))
+                        .font(.caption2).foregroundStyle(Theme.ink.opacity(0.45))
                 }
                 .padding(16)
             }

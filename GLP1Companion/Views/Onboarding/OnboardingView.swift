@@ -68,7 +68,7 @@ struct OnboardingView: View {
             .padding(.top, 50)
             Text("Your GLP-1 companion").font(.largeTitle.bold()).multilineTextAlignment(.center)
             Text("Never miss a dose, ease side effects, protect your muscle and see your progress.")
-                .foregroundStyle(.white.opacity(0.8)).multilineTextAlignment(.center)
+                .foregroundStyle(Theme.ink.opacity(0.8)).multilineTextAlignment(.center)
             VStack(alignment: .leading, spacing: 14) {
                 row("💉", "Shot reminders & site rotation")
                 row("🍳", "Protein & water goals")
@@ -93,13 +93,13 @@ struct OnboardingView: View {
                             Text(verbatim: m.brands).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Image(systemName: store.profile.medication == m ? "checkmark.circle.fill" : "circle").foregroundStyle(store.profile.medication == m ? Theme.primary : .white.opacity(0.3))
+                        Image(systemName: store.profile.medication == m ? "checkmark.circle.fill" : "circle").foregroundStyle(store.profile.medication == m ? Theme.primary : Theme.ink.opacity(0.3))
                     }
                     .padding(16).background(store.profile.medication == m ? Theme.primary.opacity(0.2) : Theme.cardColor).clipShape(RoundedRectangle(cornerRadius: 18))
                 }
                 .buttonStyle(.plain)
             }
-            Text("Brand names are trademarks of their owners. This app is not affiliated with any drug maker.").font(.caption2).foregroundStyle(.white.opacity(0.45))
+            Text("Brand names are trademarks of their owners. This app is not affiliated with any drug maker.").font(.caption2).foregroundStyle(Theme.ink.opacity(0.45))
         }
     }
 
@@ -110,7 +110,7 @@ struct OnboardingView: View {
                 Button { store.profile.dose = d } label: {
                     Text(verbatim: fmtDose(d)).font(.headline).padding(.horizontal, 16).padding(.vertical, 11)
                         .background(store.profile.dose == d ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.cardColor))
-                        .foregroundStyle(store.profile.dose == d ? Theme.background : .white).clipShape(Capsule())
+                        .foregroundStyle(store.profile.dose == d ? Theme.background : Theme.ink).clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
             }
@@ -121,7 +121,7 @@ struct OnboardingView: View {
                         Button { store.profile.shotWeekday = d } label: {
                             Text(verbatim: Calendar.current.veryShortWeekdaySymbols[d - 1]).font(.headline).frame(maxWidth: .infinity).frame(height: 46)
                                 .background(store.profile.shotWeekday == d ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.cardColor))
-                                .foregroundStyle(store.profile.shotWeekday == d ? Theme.background : .white).clipShape(RoundedRectangle(cornerRadius: 12))
+                                .foregroundStyle(store.profile.shotWeekday == d ? Theme.background : Theme.ink).clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                     }
@@ -163,10 +163,10 @@ struct OnboardingView: View {
         return VStack(spacing: 16) {
             Text("Your plan").font(.title.bold()).padding(.top, 30)
             VStack(spacing: 6) {
-                Text(verbatim: "\(Int(toLose)) \(p.units == .lb ? L("lb") : L("kg"))").font(.system(size: 56, weight: .bold, design: .rounded))
+                Text(verbatim: "\(Int(toLose)) \(p.units == .lb ? L("lb") : L("kg"))").font(.system(size: 56, weight: .bold, design: .serif))
                 Text("to your goal").font(.subheadline).opacity(0.85)
             }
-            .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 24).background(Theme.hero).clipShape(RoundedRectangle(cornerRadius: 24))
+            .foregroundStyle(Theme.ink).frame(maxWidth: .infinity).padding(.vertical, 24).background(Theme.hero).clipShape(RoundedRectangle(cornerRadius: 24))
             planRow("🍳", "Protein", String(format: L("%d g a day"), Int(max(60, ((goal.fromUnits(p.units)) * 1.2 / 5).rounded() * 5))))
             planRow("💧", "Water", String(format: L("%d glasses a day"), p.waterGoal))
             planRow("💉", "Dose", p.medication.isDaily ? fmtDose(p.dose) + " · " + L("every day") : fmtDose(p.dose) + " · " + Calendar.current.weekdaySymbols[p.shotWeekday - 1])

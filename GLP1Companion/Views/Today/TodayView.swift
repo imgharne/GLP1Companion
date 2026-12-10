@@ -23,7 +23,7 @@ struct TodayView: View {
                     effectsCard
                     noiseCard
                     Text("Not medical advice. Follow your prescriber's instructions for dosing.")
-                        .font(.caption2).foregroundStyle(.white.opacity(0.45)).multilineTextAlignment(.center)
+                        .font(.caption2).foregroundStyle(Theme.ink.opacity(0.45)).multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
@@ -47,22 +47,22 @@ struct TodayView: View {
         let frac = p.medication.isDaily ? 1 : 1 - Double(max(0, min(7, days))) / 7
         return HStack(spacing: 18) {
             ZStack {
-                Circle().stroke(.white.opacity(0.22), lineWidth: 11)
-                Circle().trim(from: 0, to: frac).stroke(.white, style: StrokeStyle(lineWidth: 11, lineCap: .round)).rotationEffect(.degrees(-90))
+                Circle().stroke(Theme.ink.opacity(0.22), lineWidth: 11)
+                Circle().trim(from: 0, to: frac).stroke(Theme.ink, style: StrokeStyle(lineWidth: 11, lineCap: .round)).rotationEffect(.degrees(-90))
                 VStack(spacing: 0) {
-                    Text(verbatim: days <= 0 ? "💉" : "\(days)").font(.system(size: days <= 0 ? 36 : 40, weight: .bold, design: .rounded))
+                    Text(verbatim: days <= 0 ? "💉" : "\(days)").font(.system(size: days <= 0 ? 36 : 40, weight: .bold, design: .serif))
                     if days > 0 { Text(days == 1 ? L("day") : L("days")).font(.caption.bold()).opacity(0.85) }
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.ink)
             }
             .frame(width: 108, height: 108)
             VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: days <= 0 ? L("Shot day") : (p.medication.isDaily ? L("Next dose") : L("Next shot"))).font(.caption.bold()).foregroundStyle(.white.opacity(0.85))
-                Text(verbatim: days <= 0 ? L("It's time!") : store.nextShotDate.formatted(.dateTime.weekday(.wide).day().month())).font(.title3.bold()).foregroundStyle(.white)
-                Text(verbatim: "\(fmtDose(p.dose)) · \(p.medication.isInjection ? store.suggestedSite.title : p.medication.title)").font(.caption).foregroundStyle(.white.opacity(0.9))
+                Text(verbatim: days <= 0 ? L("Shot day") : (p.medication.isDaily ? L("Next dose") : L("Next shot"))).font(.caption.bold()).foregroundStyle(Theme.ink.opacity(0.85))
+                Text(verbatim: days <= 0 ? L("It's time!") : store.nextShotDate.formatted(.dateTime.weekday(.wide).day().month())).font(.title3.bold()).foregroundStyle(Theme.ink)
+                Text(verbatim: "\(fmtDose(p.dose)) · \(p.medication.isInjection ? store.suggestedSite.title : p.medication.title)").font(.caption).foregroundStyle(Theme.ink.opacity(0.9))
                 Button { logShot = true } label: {
                     Label(p.medication.isInjection ? "Log shot" : "Log dose", systemImage: "plus.circle.fill").font(.subheadline.bold())
-                        .padding(.horizontal, 14).padding(.vertical, 8).background(.white).foregroundStyle(Theme.background).clipShape(Capsule())
+                        .padding(.horizontal, 14).padding(.vertical, 8).background(Theme.ink).foregroundStyle(Theme.background).clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
             }
@@ -77,7 +77,7 @@ struct TodayView: View {
         return Button { proteinSheet = true } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack { Text("🍳"); Text("Protein").font(.subheadline.bold()); Spacer(); if store.proteinStreak > 1 { Text(verbatim: "🔥\(store.proteinStreak)").font(.caption.bold()) } }
-                Text(verbatim: "\(Int(v)) / \(Int(goal)) g").font(.title3.bold()).foregroundStyle(.white)
+                Text(verbatim: "\(Int(v)) / \(Int(goal)) g").font(.title3.bold()).foregroundStyle(Theme.ink)
                 ProgressView(value: min(v, goal), total: max(goal, 1)).tint(Theme.secondary)
                 Text("Tap to add").font(.caption2).foregroundStyle(.secondary)
             }
@@ -92,7 +92,7 @@ struct TodayView: View {
             Text(verbatim: "\(log.water) / \(p.waterGoal)").font(.title3.bold())
             HStack(spacing: 3) {
                 ForEach(0..<p.waterGoal, id: \.self) { i in
-                    RoundedRectangle(cornerRadius: 3).fill(i < log.water ? Theme.primary : .white.opacity(0.12)).frame(height: 8)
+                    RoundedRectangle(cornerRadius: 3).fill(i < log.water ? Theme.primary : Theme.ink.opacity(0.12)).frame(height: 8)
                 }
             }
             HStack {
@@ -111,14 +111,14 @@ struct TodayView: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Weight").font(.caption.bold()).foregroundStyle(.secondary)
-                    Text(verbatim: fmtWeight(store.currentWeight, p.units)).font(.title2.bold()).foregroundStyle(.white)
+                    Text(verbatim: fmtWeight(store.currentWeight, p.units)).font(.title2.bold()).foregroundStyle(Theme.ink)
                     if store.lost > 0.05 {
                         Text(verbatim: String(format: L("%@ lost since you started"), fmtWeight(store.lost, p.units))).font(.caption.bold()).foregroundStyle(Theme.secondary)
                     }
                 }
                 Spacer()
                 ZStack {
-                    Circle().stroke(.white.opacity(0.1), lineWidth: 7)
+                    Circle().stroke(Theme.ink.opacity(0.1), lineWidth: 7)
                     Circle().trim(from: 0, to: store.progressToGoal).stroke(Theme.gradient, style: StrokeStyle(lineWidth: 7, lineCap: .round)).rotationEffect(.degrees(-90))
                     Text(verbatim: "\(Int(store.progressToGoal * 100))%").font(.caption.bold())
                 }
@@ -145,11 +145,11 @@ struct TodayView: View {
                         VStack(spacing: 4) {
                             Text(e.emoji).font(.system(size: 24))
                             Text(verbatim: e.title).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.75)
-                            HStack(spacing: 3) { ForEach(1...3, id: \.self) { i in Circle().fill(i <= v ? Color.white : Color.white.opacity(0.25)).frame(width: 5, height: 5) } }
+                            HStack(spacing: 3) { ForEach(1...3, id: \.self) { i in Circle().fill(i <= v ? Theme.ink : Theme.ink.opacity(0.25)).frame(width: 5, height: 5) } }
                         }
                         .frame(maxWidth: .infinity, minHeight: 78)
-                        .background(v > 0 ? AnyShapeStyle(Theme.level(v).gradient) : AnyShapeStyle(Color.white.opacity(0.07)))
-                        .foregroundStyle(.white).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(v > 0 ? AnyShapeStyle(Theme.level(v).gradient) : AnyShapeStyle(Theme.ink.opacity(0.07)))
+                        .foregroundStyle(Theme.ink).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
@@ -157,7 +157,7 @@ struct TodayView: View {
             Menu {
                 ForEach(SideEffect.allCases.filter { !effectsShown.contains($0) }) { e in Button("\(e.emoji) \(e.title)") { store.toggle(e) } }
             } label: {
-                Label("More", systemImage: "plus.circle.fill").font(.subheadline.bold()).frame(maxWidth: .infinity).padding(.vertical, 9).background(.white.opacity(0.07)).clipShape(Capsule())
+                Label("More", systemImage: "plus.circle.fill").font(.subheadline.bold()).frame(maxWidth: .infinity).padding(.vertical, 9).background(Theme.ink.opacity(0.07)).clipShape(Capsule())
             }
         }
         .card()
@@ -196,7 +196,7 @@ struct WeightSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                Text(verbatim: String(format: "%.1f", value)).font(.system(size: 64, weight: .bold, design: .rounded)).contentTransition(.numericText())
+                Text(verbatim: String(format: "%.1f", value)).font(.system(size: 64, weight: .bold, design: .serif)).contentTransition(.numericText())
                 Text(verbatim: store.profile.units == .lb ? L("lb") : L("kg")).foregroundStyle(.secondary)
                 HStack(spacing: 14) {
                     ForEach([-1.0, -0.1, 0.1, 1.0], id: \.self) { d in
@@ -235,7 +235,7 @@ struct ProteinSheet: View {
             ScrollView {
                 VStack(spacing: 14) {
                     let v = store.log().protein
-                    Text(verbatim: "\(Int(v)) / \(Int(store.profile.proteinGoal)) g").font(.system(size: 44, weight: .bold, design: .rounded)).contentTransition(.numericText())
+                    Text(verbatim: "\(Int(v)) / \(Int(store.profile.proteinGoal)) g").font(.system(size: 44, weight: .bold, design: .serif)).contentTransition(.numericText())
                     ProgressView(value: min(v, store.profile.proteinGoal), total: store.profile.proteinGoal).tint(Theme.secondary).padding(.horizontal)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ForEach(Self.foods, id: \.1) { f in

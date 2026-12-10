@@ -1,25 +1,31 @@
 import SwiftUI
 
+/// "Pharmacy label" identity: warm paper, ink outlines, flat print colours, hard offset shadows. No gradients.
 enum Theme {
-    static let primary   = Color.accentColor                                   // aqua
-    static let secondary = Color(red: 0.55, green: 0.92, blue: 0.70)            // mint
-    static let violet    = Color(red: 0.48, green: 0.45, blue: 1.0)
-    static let gradient  = LinearGradient(colors: [primary, secondary], startPoint: .leading, endPoint: .trailing)
-    static let hero      = LinearGradient(colors: [violet, primary, secondary], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let background = Color(red: 0.04, green: 0.07, blue: 0.12)
-    static let cardColor = Color(red: 0.09, green: 0.14, blue: 0.21)
-    static let bgGradient = LinearGradient(colors: [Color(red: 0.07, green: 0.16, blue: 0.25), background], startPoint: .top, endPoint: .bottom)
-    /// Severity colors 1–3.
+    static let paper     = Color(red: 0.953, green: 0.929, blue: 0.886)   // #F3EDE2
+    static let ink       = Color(red: 0.114, green: 0.141, blue: 0.188)   // #1D2430
+    static let primary   = Color(red: 0.851, green: 0.325, blue: 0.169)   // tomato #D9532B
+    static let secondary = Color(red: 0.431, green: 0.608, blue: 0.482)   // sage
+    static let butter    = Color(red: 0.957, green: 0.788, blue: 0.365)   // #F4C95D
+    static let violet    = Color(red: 0.62, green: 0.71, blue: 0.86)      // powder blue
+    static let gradient  = LinearGradient(colors: [primary, primary], startPoint: .leading, endPoint: .trailing)
+    static let hero      = LinearGradient(colors: [butter, butter], startPoint: .top, endPoint: .bottom)
+    static let background = paper
+    static let cardColor = Color(red: 1.0, green: 0.992, blue: 0.973)
+    static let bgGradient = LinearGradient(colors: [paper, paper], startPoint: .top, endPoint: .bottom)
     static func level(_ v: Int) -> Color {
-        switch v { case 1: return Color(red: 1.0, green: 0.82, blue: 0.40); case 2: return Color(red: 1.0, green: 0.58, blue: 0.35); case 3: return Color(red: 0.98, green: 0.35, blue: 0.42); default: return .white.opacity(0.12) }
+        switch v { case 1: return butter; case 2: return Color(red: 0.95, green: 0.60, blue: 0.40); case 3: return primary; default: return ink.opacity(0.06) }
     }
 }
 
+/// Flat card with an ink outline and a hard, un-blurred offset shadow (printed-sticker look).
 struct CardStyle: ViewModifier {
     func body(content: Content) -> some View {
         content.padding(16)
             .background(Theme.cardColor)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.ink, lineWidth: 1.5))
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.ink).offset(x: 3, y: 4))
     }
 }
 extension View { func card() -> some View { modifier(CardStyle()) } }
@@ -32,10 +38,13 @@ struct PrimaryButton: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 if let icon { Image(systemName: icon) }
-                Text(title).fontWeight(.semibold)
+                Text(title).font(.system(.headline, design: .serif))
             }
             .frame(maxWidth: .infinity).padding(.vertical, 16)
-            .foregroundStyle(Theme.background).background(Theme.gradient).clipShape(Capsule())
+            .foregroundStyle(Theme.paper).background(Theme.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.ink, lineWidth: 1.5))
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.ink).offset(x: 3, y: 4))
         }
         .buttonStyle(.plain)
     }
@@ -44,30 +53,9 @@ struct PrimaryButton: View {
 struct PremiumBadge: View {
     var body: some View {
         Image(systemName: "crown.fill").font(.system(size: 9, weight: .bold))
-            .padding(4).background(Theme.gradient).foregroundStyle(Theme.background).clipShape(Circle())
+            .padding(4).background(Theme.butter).foregroundStyle(Theme.ink).clipShape(Circle())
+            .overlay(Circle().stroke(Theme.ink, lineWidth: 1))
     }
 }
 
-/// Animated hero symbol (spins for fans, pulses otherwise) used in the player and on the home screen.
-struct SpinningFan: View {
-    var spinning: Bool
-    var speed: Double = 1
-    var size: CGFloat = 120
-    var icon: String = AppConfig.heroIcon
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: !spinning)) { ctx in
-            let t = ctx.date.timeIntervalSinceReferenceDate
-            Image(systemName: icon)
-                .font(.system(size: size * 0.8))
-                .foregroundStyle(Theme.gradient)
-                .rotationEffect(.degrees(spinning && AppConfig.heroRotates ? (t * 360 * 1.6 * speed).truncatingRemainder(dividingBy: 360) : 0))
-                .scaleEffect(spinning && !AppConfig.heroRotates ? 1 + 0.06 * sin(t * 2.4) : 1)
-        }
-        .frame(width: size * 1.25, height: size * 1.25)
-        .background(Circle().fill(Theme.primary.opacity(0.08)))
-        .overlay(Circle().stroke(Theme.primary.opacity(0.25), lineWidth: 2))
-    }
-}
-
-/// Localize a runtime string through Localizable.strings.
 func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }

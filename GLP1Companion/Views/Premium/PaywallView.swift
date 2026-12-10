@@ -18,7 +18,7 @@ struct PaywallView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     Image(systemName: AppConfig.paywallIcon).font(.system(size: 64)).foregroundStyle(Theme.gradient).padding(.top, 36)
-                    Text(LocalizedStringKey(AppConfig.paywallTitle)).font(.system(.largeTitle, design: .rounded).bold())
+                    Text(LocalizedStringKey(AppConfig.paywallTitle)).font(.system(.largeTitle, design: .serif).bold())
                         .multilineTextAlignment(.center)
                     Text(LocalizedStringKey(AppConfig.paywallSubtitle))
                         .multilineTextAlignment(.center).foregroundStyle(.secondary)
@@ -174,7 +174,7 @@ private struct TrialTimeline: View {
     private func step(_ icon: String, _ title: LocalizedStringKey, _ text: LocalizedStringKey, _ line: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(spacing: 0) {
-                Image(systemName: icon).font(.caption).foregroundStyle(.white).frame(width: 28, height: 28).background(Theme.gradient).clipShape(Circle())
+                Image(systemName: icon).font(.caption).foregroundStyle(Theme.ink).frame(width: 28, height: 28).background(Theme.gradient).clipShape(Circle())
                 if line { Rectangle().fill(Theme.primary.opacity(0.4)).frame(width: 2, height: 22) }
             }
             VStack(alignment: .leading, spacing: 2) {

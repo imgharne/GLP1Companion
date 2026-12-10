@@ -21,8 +21,8 @@ struct LogShotView: View {
                                 ForEach(store.profile.medication.doses, id: \.self) { d in
                                     Button { dose = d } label: {
                                         Text(verbatim: fmtDose(d)).font(.subheadline.bold()).padding(.horizontal, 14).padding(.vertical, 9)
-                                            .background(dose == d ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Color.white.opacity(0.08)))
-                                            .foregroundStyle(dose == d ? Theme.background : .white).clipShape(Capsule())
+                                            .background(dose == d ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.ink.opacity(0.08)))
+                                            .foregroundStyle(dose == d ? Theme.background : Theme.ink).clipShape(Capsule())
                                     }
                                     .buttonStyle(.plain)
                                 }
@@ -70,19 +70,19 @@ struct BodyMap: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             ZStack {
-                Silhouette().fill(.white.opacity(0.08)).overlay(Silhouette().stroke(.white.opacity(0.25), lineWidth: 1.5))
+                Silhouette().fill(Theme.ink.opacity(0.08)).overlay(Silhouette().stroke(Theme.ink.opacity(0.25), lineWidth: 1.5))
                     .frame(width: h * 0.62, height: h).position(x: w / 2, y: h / 2)
                 ForEach(Site.allCases) { s in
                     let x = w / 2 + (s.point.x - 0.5) * h * 0.62, y = s.point.y * h
                     let isSel = selected == s, used = recent.contains(s)
                     Button { selected = s; UIImpactFeedbackGenerator(style: .light).impactOccurred() } label: {
                         ZStack {
-                            Circle().fill(isSel ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(used ? Color.orange.opacity(0.35) : Color.white.opacity(0.15)))
+                            Circle().fill(isSel ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(used ? Color.orange.opacity(0.35) : Theme.ink.opacity(0.15)))
                             if isSel { Image(systemName: "syringe.fill").font(.caption.bold()).foregroundStyle(Theme.background) }
                             else if used { Image(systemName: "clock.arrow.circlepath").font(.caption2).foregroundStyle(.orange) }
                         }
                         .frame(width: 38, height: 38)
-                        .overlay(Circle().stroke(.white.opacity(isSel ? 0.9 : 0.3), lineWidth: 2))
+                        .overlay(Circle().stroke(Theme.ink.opacity(isSel ? 0.9 : 0.3), lineWidth: 2))
                     }
                     .buttonStyle(.plain)
                     .position(x: x, y: y)

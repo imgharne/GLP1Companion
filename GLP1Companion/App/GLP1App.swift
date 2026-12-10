@@ -40,7 +40,7 @@ struct GLP1App: App {
             .environmentObject(store)
             .environmentObject(gate)
             .environmentObject(reminders)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(.light).fontDesign(.serif).tint(Theme.primary)
             .tint(Theme.primary)
             .onChange(of: scenePhase) { _, phase in if phase == .active { ads.appBecameActive() } }
             .onChange(of: hasCompletedOnboarding) { _, done in if done { askTracking() } }
