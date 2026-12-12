@@ -11,6 +11,8 @@ struct SettingsView: View {
                 set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); reminders.hour = c.hour ?? 22; reminders.minute = c.minute ?? 0 })
     }
 
+    @State private var confirmDelete = false
+    @State private var confirmDelete2 = false
     var body: some View {
         NavigationStack {
             List {
@@ -60,6 +62,14 @@ struct SettingsView: View {
                         HStack { Text("Water goal"); Spacer(); Text(verbatim: String(format: L("%d glasses"), store.profile.waterGoal)).foregroundStyle(.secondary) }
                     }
                 }
+                Section("Medical information") {
+                    NavigationLink { SourcesView() } label: { Label("Sources & references", systemImage: "book.closed") }
+                }
+                Section {
+                    Button(role: .destructive) { confirmDelete = true } label: { Label("Delete my data", systemImage: "trash") }
+                } header: { Text("Your data") } footer: {
+                    Text("GLP-1 Companion has no account and no server: your treatment, doses, weight and logs are stored only on this iPhone. Deleting erases all of it permanently. Subscriptions are managed by Apple in Settings › Apple ID › Subscriptions.")
+                }
                 Section {
                     Text("GLP-1 Companion is a tracking and educational tool, not a medical device. It does not give dosing advice or diagnose any condition. Always follow your prescriber's instructions and your medicine's leaflet. Brand names are trademarks of their owners; this app is not affiliated with any drug maker.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -76,6 +86,13 @@ struct SettingsView: View {
                     Text(verbatim: String(format: L("Version %@"), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""))
                 }
             }
+            .confirmationDialog("Delete my data?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Delete everything", role: .destructive) { confirmDelete2 = true }
+            } message: { Text("Your treatment, doses, injection sites, weight, side effects and all logs will be erased from this iPhone.") }
+            .alert("This can't be undone", isPresented: $confirmDelete2) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive) { store.deleteAllData() }
+            } message: { Text("All your data will be permanently deleted.") }
             .scrollContentBackground(.hidden)
             .background(Theme.bgGradient.ignoresSafeArea())
             .navigationTitle("Settings")

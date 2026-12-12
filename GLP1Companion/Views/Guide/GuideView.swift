@@ -88,6 +88,11 @@ struct GuideView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Sources", systemImage: "book.closed").font(.headline)
+                        SourcesList(sources: Sources.forArticle(article.id))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).card()
                     Text("General information only, not medical advice. Always follow your prescriber's instructions and your medicine's leaflet.")
                         .font(.caption2).foregroundStyle(Theme.ink.opacity(0.45)).multilineTextAlignment(.center).padding(.top, 6)
                 }

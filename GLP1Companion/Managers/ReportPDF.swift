@@ -82,6 +82,8 @@ enum ReportPDF {
                       L("What can I do about my most frequent side effects?"), L("Am I eating enough protein to protect my muscle?")] {
                 y += text("•  " + q, M, y, W - 2 * M) + 3
             }
+            let refs = Sources.insights.map { "\($0.org): \($0.url.absoluteString)" }.joined(separator: "  ·  ")
+            _ = text(L("Sources") + ": " + refs, M, H - 60, W - 2 * M, size: 6.5, color: .gray)
             _ = text(L("Self-reported data from the GLP-1 Companion app. Not medical advice."), M, H - 34, W - 2 * M, size: 8, color: .lightGray)
         }
     }

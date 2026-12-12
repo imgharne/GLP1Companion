@@ -21,6 +21,7 @@ struct JourneyView: View {
                     reportCard
                     effectsCard
                     shotsCard
+                    sourcesCard
                 }
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
@@ -101,6 +102,16 @@ struct JourneyView: View {
             }
         }
         .card()
+    }
+
+    private var sourcesCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Sources", systemImage: "book.closed").font(.headline)
+            Text("Your progress is calculated from what you log. BMI, weight-loss, side-effect and protein information is based on:").font(.caption).foregroundStyle(Theme.ink.opacity(0.7))
+            SourcesList(sources: Sources.insights)
+            NavigationLink { SourcesView() } label: { Text("All sources & references").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).card()
     }
 
     private var reportCard: some View {

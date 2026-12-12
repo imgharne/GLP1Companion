@@ -173,6 +173,7 @@ struct OnboardingView: View {
             planRow("🏋️", "Strength", L("2–3 times a week"))
             Text("Suggested starting targets to protect your muscle. Ask your doctor or dietitian what's right for you. You can change them in Settings.")
                 .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Link(destination: Sources.leanMass.url) { Label("Source: protein >1.2 g/kg/day to protect lean mass (Obes Pillars, 2025)", systemImage: "link").font(.caption2) }.tint(Theme.primary)
         }
     }
     private func planRow(_ e: String, _ t: LocalizedStringKey, _ v: String) -> some View {

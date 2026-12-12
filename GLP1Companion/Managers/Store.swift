@@ -1,3 +1,4 @@
+import UserNotifications
 import Foundation
 import Combine
 
@@ -18,6 +19,17 @@ final class Store: ObservableObject {
         if let d = try? Data(contentsOf: url), let s = try? JSONDecoder().decode(Snap.self, from: d) { profile = s.profile; shots = s.shots; days = s.days }
         loading = false
     }
+    /// Permanently erases everything stored on this device (profile, doses, logs, reminders, exports).
+    func deleteAllData() {
+        shots = []; days = [:]; profile = Profile()
+        try? FileManager.default.removeItem(at: url)
+        let tmp = FileManager.default.temporaryDirectory
+        (try? FileManager.default.contentsOfDirectory(at: tmp, includingPropertiesForKeys: nil))?.forEach { try? FileManager.default.removeItem(at: $0) }
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
+        UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
+    }
+
     private func save() {
         guard !loading else { return }
         if let d = try? JSONEncoder().encode(Snap(profile: profile, shots: shots, days: days)) { try? d.write(to: url, options: .atomic) }
