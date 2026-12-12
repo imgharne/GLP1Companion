@@ -90,7 +90,7 @@ struct GuideView: View {
                     }
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Sources", systemImage: "book.closed").font(.headline)
-                        SourcesList(sources: Sources.forArticle(article.id))
+                        NavigationLink { SourcesView() } label: { Text("All sources & references").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).card()
                     Text("General information only, not medical advice. Always follow your prescriber's instructions and your medicine's leaflet.")
@@ -136,6 +136,11 @@ struct ArticleView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading).card()
                     }
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Sources", systemImage: "book.closed").font(.headline)
+                        SourcesList(sources: Sources.forArticle(article.id))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).card()
                     Text("General information only, not medical advice. Always follow your prescriber's instructions and your medicine's leaflet.")
                         .font(.caption2).foregroundStyle(Theme.ink.opacity(0.45))
                 }
